@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe student workspace profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "studyTrack": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "xp": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "preferredProvider": { "type": "string", "enum": ["groq", "gemini", "nvidia", "ollama"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "studyTrack", "xp", "streakDays", "lastStudyDate", "preferredProvider", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated student PII stored under private subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 254, "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic course or subject managed by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "color": { "type": "string", "enum": ["brand", "violet", "teal", "amber"] },
+        "mastery": { "type": "number" },
+        "examDate": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "title", "color", "mastery", "examDate", "createdAt", "updatedAt"]
+    },
+    "StudyDocument": {
+      "title": "StudyDocument",
+      "description": "Extracted PDF/DOCX/TXT course material metadata, processing status, and AI summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fileType": { "type": "string", "enum": ["PDF", "DOCX", "TXT", "NOTES"] },
+        "pageCount": { "type": "integer" },
+        "wordCount": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "summary": { "type": "string", "minLength": 0, "maxLength": 12000 },
+        "summaryProvider": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "contentHash": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "processingStatus": { "type": "string", "enum": ["processing", "completed", "partial", "failed"] },
+        "pipelineStage": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "processingSteps": { "type": "object" },
+        "embeddingEngine": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "vectorStore": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "vectorDimensions": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "title", "fileType", "pageCount", "wordCount", "chunkCount", "summary", "summaryProvider", "createdAt", "updatedAt"]
+    },
+    "DocumentChunk": {
+      "title": "DocumentChunk",
+      "description": "Page- and section-indexed passage chunk for hybrid RAG retrieval.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pageNumber": { "type": "integer" },
+        "sectionTitle": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "chunkIndex": { "type": "integer" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "documentId", "pageNumber", "chunkIndex", "text", "createdAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "SM-2 spaced repetition flashcard with difficulty, source citation, and review status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "front": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "back": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "pageNumber": { "type": "integer" },
+        "sectionTitle": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "reviewStatus": { "type": "string", "enum": ["unreviewed", "correct", "incorrect"] },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "number" },
+        "repetitions": { "type": "integer" },
+        "nextReviewAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "documentId", "front", "back", "easeFactor", "intervalDays", "repetitions", "nextReviewAt", "createdAt", "updatedAt"]
+    },
+    "FlashcardReview": {
+      "title": "FlashcardReview",
+      "description": "Immutable flashcard review history entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "flashcardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "string", "enum": ["again", "hard", "good", "easy"] },
+        "outcome": { "type": "string", "enum": ["correct", "incorrect"] },
+        "reviewedAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "flashcardId", "documentId", "subjectId", "rating", "outcome", "reviewedAt", "createdAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "Generated and graded practice quiz record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "status": { "type": "string", "enum": ["in_progress", "completed"] },
+        "strongTopics": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "topicBreakdown": { "type": "array" },
+        "recommendedPages": { "type": "array" },
+        "recommendedFlashcardIds": { "type": "array" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "documentId", "title", "score", "totalQuestions", "status", "questions", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable backend-graded quiz attempt summary with strong/weak topics and breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "strongTopics": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "topicBreakdown": { "type": "array" },
+        "recommendedPages": { "type": "array" },
+        "submittedAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "quizId", "documentId", "subjectId", "title", "score", "totalQuestions", "percentage", "weakTopics", "recommendedPages", "submittedAt", "createdAt"]
+    },
+    "RagConversation": {
+      "title": "RagConversation",
+      "description": "Student-isolated document RAG conversation thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "documentId", "title", "createdAt", "updatedAt"]
+    },
+    "RagMessage": {
+      "title": "RagMessage",
+      "description": "Immutable RAG Q&A chat message with grounded citations.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "assistant", "error"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "citations": { "type": "array" },
+        "mode": { "type": "string", "maxLength": 32 },
+        "provider": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "conversationId", "documentId", "role", "content", "createdAt"]
+    },
+    "StudyScheduleBlock": {
+      "title": "StudyScheduleBlock",
+      "description": "Adaptive study schedule block.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "taskType": { "type": "string", "enum": ["flashcards", "quiz", "summary", "rag"] },
+        "timeSlot": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "scheduledDate": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "title", "taskType", "timeSlot", "durationMinutes", "completed", "scheduledDate", "createdAt", "updatedAt"]
+    },
+    "StudyReminder": {
+      "title": "StudyReminder",
+      "description": "Student-configured study reminder.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "remindAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "remindAt", "enabled", "createdAt", "updatedAt"]
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "Immutable study activity event for analytics and streaks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activityType": { "type": "string", "enum": ["flashcard", "quiz", "summary", "rag"] },
+        "minutes": { "type": "integer" },
+        "accuracy": { "type": "number" },
+        "xpEarned": { "type": "integer" },
+        "loggedDate": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectId", "activityType", "minutes", "accuracy", "xpEarned", "loggedDate", "createdAt"]
+    },
+    "DocumentEmbedding": {
+      "title": "DocumentEmbedding",
+      "description": "Vector store indexing metadata for a processed document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "store": { "type": "string", "enum": ["chromadb", "local-json"] },
+        "engine": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "dimensions": { "type": "integer" },
+        "vectorCount": { "type": "integer" },
+        "indexedAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "documentId", "store", "engine", "dimensions", "vectorCount", "indexedAt", "createdAt"]
+    },
+    "QuizAnswer": {
+      "title": "QuizAnswer",
+      "description": "Submitted student response item for an attempted quiz.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionIndex": { "type": "integer" },
+        "studentAnswer": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "isCorrect": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "quizId", "questionIndex", "studentAnswer", "isCorrect", "createdAt"]
+    },
+    "SourceReference": {
+      "title": "SourceReference",
+      "description": "Document page and section citation linked to RAG answers, flashcards, or quiz questions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["rag", "flashcard", "quiz"] },
+        "pageNumber": { "type": "integer" },
+        "sectionTitle": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "excerpt": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "documentId", "targetType", "pageNumber", "excerpt", "createdAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Aggregated per-document flashcard mastery, quiz scores, strong/weak topics, and revision queue.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "documentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "flashcardsTotal": { "type": "integer" },
+        "flashcardsKnown": { "type": "integer" },
+        "flashcardsRevision": { "type": "integer" },
+        "averageQuizScore": { "type": "number" },
+        "strongTopics": { "type": "array" },
+        "weakTopics": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "documentId", "flashcardsTotal", "flashcardsKnown", "flashcardsRevision", "averageQuizScore", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student public-safe profile and XP/streak state."
+    },
+    "/users/{userId}/private/{infoId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document storing student email."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Student courses and mastery progress."
+    },
+    "/users/{userId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/StudyDocument" },
+      "description": "Uploaded and extracted study documents."
+    },
+    "/users/{userId}/documents/{documentId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/DocumentChunk" },
+      "description": "Page- and section-indexed text chunks belonging to a study document."
+    },
+    "/users/{userId}/flashcards/{flashcardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "SM-2 flashcards scoped to student, subject, and document."
+    },
+    "/users/{userId}/flashcardReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/FlashcardReview" },
+      "description": "Flashcard review history entries."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "Practice quizzes and evaluation scores."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Graded quiz attempts and weak-topic summaries."
+    },
+    "/users/{userId}/ragConversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/RagConversation" },
+      "description": "Per-document Ask Your Document chat threads."
+    },
+    "/users/{userId}/ragMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/RagMessage" },
+      "description": "Grounded RAG messages with page/section citations."
+    },
+    "/users/{userId}/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/StudyScheduleBlock" },
+      "description": "Adaptive daily study schedule blocks."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/StudyReminder" },
+      "description": "Student study reminders."
+    },
+    "/users/{userId}/studyLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StudyLog" },
+      "description": "Study activity logs for retention analytics."
+    },
+    "/users/{userId}/documents/{documentId}/embeddings/{embeddingId}": {
+      "schema": { "$ref": "#/entities/DocumentEmbedding" },
+      "description": "Vector store metadata for processed document embeddings."
+    },
+    "/users/{userId}/quizAnswers/{answerId}": {
+      "schema": { "$ref": "#/entities/QuizAnswer" },
+      "description": "Submitted quiz answers linked to graded attempts."
+    },
+    "/users/{userId}/sourceReferences/{refId}": {
+      "schema": { "$ref": "#/entities/SourceReference" },
+      "description": "Source citations for RAG answers, flashcards, and quiz explanations."
+    },
+    "/users/{userId}/learningProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Per-document learning progress and topic mastery records."
+    }
+  }
+}

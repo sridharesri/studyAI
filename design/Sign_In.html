@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyAI — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5f2d42184412500===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A085',
+        'on-success': '#272727',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#0F766E',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'light-primary': '#0560FD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0551E0',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#16A085',
+        'light-on-secondary': '#272727',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#0F766E',
+        'light-tertiary': '#8B5CF6',
+        'light-on-tertiary': '#0F0F0F',
+        'light-tertiary-container': '#F3E8FF',
+        'light-on-tertiary-container': '#6D28D9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F1F5F9',
+        'light-on-background': '#0A0A0A',
+        'light-surface': '#F1F5F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-variant': '#EFF6FF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#334155',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#3B82F6',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#0551E0',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#16A085',
+        'dark-on-secondary': '#272727',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#A855F7',
+        'dark-on-tertiary': '#171717',
+        'dark-tertiary-container': '#6D28D9',
+        'dark-on-tertiary-container': '#F3E8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0A0A0A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#0560FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col items-center justify-center p-gutter-lg">
+    <main class="w-full max-w-md flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Sign in to StudyAI</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Free-only study workspace · Firebase Auth &amp; Local JSON fallback
+          </p>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <section aria-label="Sign in form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-[0_1px_3px_rgba(25,28,27,0.05),0_4px_12px_rgba(25,28,27,0.03)] flex flex-col gap-gutter-md">
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signin-email" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</label>
+            <input id="signin-email" type="email" value="maya.patel@university.edu" autocomplete="email" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="signin-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+              <a href="#reset-password" class="font-label text-label-md text-light-primary hover:underline">
+                <span data-design-text-token="label-md">Forgot password?</span>
+              </a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="signin-password" type="password" value="••••••••••••" autocomplete="current-password" class="w-full pl-gutter-md pr-10 py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-signin-pw" type="button" aria-label="Show password" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">Sign in with Firebase Auth</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">or</span>
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">account_circle</span>
+            <span data-design-text-token="label-lg">Continue with Google (Free Tier)</span>
+          </button>
+
+          
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">New to StudyAI?</span>
+          <a href="#sign-up" class="font-label text-label-md text-light-primary hover:underline">
+            <span data-design-text-token="label-md">Create free account</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Zero-Billing Reassurance -->
+      
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('toggle-signin-pw');
+      const input = document.getElementById('signin-password');
+      if (toggle && input) {
+        toggle.addEventListener('click', function () {
+          const isPw = input.type === 'password';
+          input.type = isPw ? 'text' : 'password';
+          toggle.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

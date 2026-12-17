@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyAI — Student Study Dashboard (SkillWallet Theme)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sw-bg': '#F1F5F9',
+            'sw-surface': '#FFFFFF',
+            'sw-surface-subtle': '#F8FAFC',
+            'sw-border': '#E2E8F0',
+            'sw-border-strong': '#CBD5E1',
+            'sw-ink': '#0A0A0A',
+            'sw-ink-strong': '#334155',
+            'sw-ink-secondary': '#475569',
+            'sw-ink-muted': '#64748B',
+            'sw-brand': '#0560FD',
+            'sw-brand-dark': '#0551E0',
+            'sw-brand-fg': '#FFFFFF',
+            'sw-brand-soft': '#EFF6FF',
+            'sw-teal': '#16A085',
+            'sw-teal-soft': '#CCFBF1',
+            'sw-teal-ink': '#0F766E',
+            'sw-violet': '#8B5CF6',
+            'sw-violet-soft': '#F3E8FF',
+            'sw-violet-ink': '#6D28D9',
+            'sw-amber': '#D97706',
+            'sw-amber-soft': '#FEF3C7',
+            'sw-amber-ink': '#B45309',
+            'sw-cyan': '#1A8C9E',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'system-ui', 'sans-serif'],
+            'mono': ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          fontSize: {
+            'sw-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+            'sw-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'sw-base': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'sw-lg': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'sw-xl': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'sw-2xl': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+            'sw-3xl': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+          },
+          borderRadius: {
+            'sw-sm': '4px',
+            'sw-md': '6px',
+            'sw-lg': '8px',
+            'sw-xl': '12px',
+            'sw-full': '9999px',
+          },
+          spacing: {
+            'sw-1': '2px',
+            'sw-2': '4px',
+            'sw-3': '6px',
+            'sw-4': '8px',
+            'sw-5': '10px',
+            'sw-6': '12px',
+            'sw-8': '16px',
+            'sw-9': '20px',
+            'sw-10': '24px',
+            'sw-11': '32px',
+          },
+          boxShadow: {
+            'sw-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-sw-bg text-sw-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Navigation Rail -->
+    <aside class="w-full lg:w-64 shrink-0 bg-sw-surface border-b lg:border-b-0 lg:border-r border-sw-border p-sw-8 flex flex-col justify-between gap-sw-10 lg:min-h-screen">
+      <div class="flex flex-col gap-sw-10">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-sw-4">
+          <div class="flex items-center gap-sw-6">
+            <div class="w-9 h-9 rounded-sw-lg bg-sw-brand text-sw-brand-fg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="text-sw-lg text-sw-ink font-bold tracking-tight">StudyAI</span>
+              <span class="text-sw-xs text-sw-ink-muted">Free-Only Edition</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-sw-2">
+          <a href="#dashboard" aria-current="page" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md bg-sw-brand-soft text-sw-brand font-semibold text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </span>
+          </a>
+          <a href="#subjects" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md text-sw-ink-secondary hover:bg-sw-surface-subtle hover:text-sw-ink font-medium text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+              <span>Subjects</span>
+            </span>
+            <span class="font-mono text-sw-xs text-sw-ink-muted tabular-nums">2</span>
+          </a>
+          <a href="#documents" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md text-sw-ink-secondary hover:bg-sw-surface-subtle hover:text-sw-ink font-medium text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span>Documents &amp; RAG</span>
+            </span>
+            <span class="font-mono text-sw-xs text-sw-ink-muted tabular-nums">6</span>
+          </a>
+          <a href="#flashcards" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md text-sw-ink-secondary hover:bg-sw-surface-subtle hover:text-sw-ink font-medium text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span>
+              <span>Flashcards &amp; Quiz</span>
+            </span>
+            <span role="status" class="inline-flex items-center justify-center min-w-[24px] px-sw-4 py-sw-1 rounded-sw-full bg-sw-amber-soft text-sw-amber-ink font-semibold text-sw-xs tabular-nums">14</span>
+          </a>
+          <a href="#schedule" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md text-sw-ink-secondary hover:bg-sw-surface-subtle hover:text-sw-ink font-medium text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+              <span>Study schedule</span>
+            </span>
+          </a>
+          <a href="#analytics" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md text-sw-ink-secondary hover:bg-sw-surface-subtle hover:text-sw-ink font-medium text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              <span>Analytics</span>
+            </span>
+          </a>
+          <a href="#admin" class="flex items-center justify-between gap-sw-4 px-sw-6 py-sw-4 rounded-sw-md text-sw-ink-secondary hover:bg-sw-surface-subtle hover:text-sw-ink font-medium text-sw-base transition-colors duration-150">
+            <span class="flex items-center gap-sw-4">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span>Provider &amp; Admin</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Zero-Billing & Provider Safeguard Panel -->
+      <div class="bg-sw-surface-subtle border border-sw-border rounded-sw-lg p-sw-6 flex flex-col gap-sw-4">
+        <div class="flex items-center justify-between gap-sw-2">
+          <span id="provider-status-badge" role="status" class="inline-flex items-center gap-sw-2 px-sw-4 py-sw-1 rounded-sw-full bg-sw-teal-soft text-sw-teal-ink font-semibold text-sw-xs">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span>Groq Free Tier</span>
+          </span>
+          <span role="status" aria-label="Free tier provider online" class="inline-block w-2 h-2 rounded-sw-full bg-sw-teal"></span>
+        </div>
+
+        <div class="flex flex-col gap-sw-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sw-xs text-sw-ink-secondary">Rate limit</span>
+            <span id="provider-rpm-text" class="font-mono text-sw-xs text-sw-ink font-semibold tabular-nums">18/30 RPM</span>
+          </div>
+          <div class="w-full h-1.5 rounded-sw-full bg-sw-border overflow-hidden">
+            <div id="provider-rpm-bar" class="h-full w-3/5 bg-sw-brand rounded-sw-full"></div>
+          </div>
+          <p class="text-sw-xs text-sw-ink-secondary">
+            No billing attached. Never auto-switches to paid models.
+          </p>
+        </div>
+
+        <div class="pt-sw-3 border-t border-sw-border flex items-center justify-between gap-sw-2">
+          <span class="text-sw-xs text-sw-ink-muted">Firestore + JSON</span>
+          <button
+            id="switch-provider-btn"
+            type="button"
+            class="text-sw-xs font-semibold text-sw-brand hover:text-sw-brand-dark hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-sw-brand rounded-sw-sm"
+          >
+            Switch free tier
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-sw-surface border-b border-sw-border px-sw-10 py-sw-8 flex flex-wrap items-center justify-between gap-sw-8">
+        <div class="flex flex-col gap-sw-1">
+          <h1 class="text-sw-3xl text-sw-ink tracking-tight">Today's study plan</h1>
+          <p class="text-sw-base text-sw-ink-secondary">
+            Maya Patel · Pre-Med Biology &amp; Organic Chemistry · Local JSON backup synced
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sw-4">
+          <button
+            type="button"
+            aria-label="Study reminders (2 upcoming)"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-sw-md bg-sw-surface-subtle text-sw-ink-secondary border border-sw-border transition-colors duration-150 hover:bg-sw-bg hover:text-sw-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sw-brand"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-sw-4 px-sw-6 py-sw-4 bg-sw-surface text-sw-ink-strong border border-sw-border-strong rounded-sw-md font-semibold text-sw-base transition-colors duration-150 hover:bg-sw-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sw-brand"
+          >
+            <span class="material-symbols-outlined text-[18px] text-sw-ink-secondary" aria-hidden="true">picture_as_pdf</span>
+            <span>Export summary PDF</span>
+          </button>
+
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-sw-4 px-sw-8 py-sw-4 bg-sw-brand text-sw-brand-fg rounded-sw-md font-semibold text-sw-base transition-colors duration-150 hover:bg-sw-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sw-brand"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span>Upload PDF / DOCX</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-sw-10 max-w-[1360px] w-full mx-auto flex flex-col gap-sw-10">
+        <!-- Data Visibility KPI Strip (SkillWallet Principle: most important metrics visible without interaction) -->
+        <section aria-label="Key study metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sw-8">
+          <div class="bg-sw-surface border border-sw-border rounded-sw-lg p-sw-8 shadow-sw-sm flex flex-col gap-sw-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sw-xs text-sw-ink-secondary uppercase tracking-wider font-semibold">Cards due</span>
+              <span class="w-2 h-2 rounded-sw-full bg-sw-amber" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sw-4">
+              <span class="text-sw-3xl text-sw-ink font-mono tabular-nums">14</span>
+              <span class="text-sw-xs text-sw-amber-ink bg-sw-amber-soft px-sw-3 py-sw-1 rounded-sw-sm font-semibold">9 BIOL · 5 CHEM</span>
+            </div>
+          </div>
+
+          <div class="bg-sw-surface border border-sw-border rounded-sw-lg p-sw-8 shadow-sw-sm flex flex-col gap-sw-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sw-xs text-sw-ink-secondary uppercase tracking-wider font-semibold">Weekly retention</span>
+              <span class="w-2 h-2 rounded-sw-full bg-sw-teal" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sw-4">
+              <span class="text-sw-3xl text-sw-ink font-mono tabular-nums">88.4%</span>
+              <span class="text-sw-xs text-sw-teal-ink bg-sw-teal-soft px-sw-3 py-sw-1 rounded-sw-sm font-semibold">+6.2% wk</span>
+            </div>
+          </div>
+
+          <div class="bg-sw-surface border border-sw-border rounded-sw-lg p-sw-8 shadow-sw-sm flex flex-col gap-sw-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sw-xs text-sw-ink-secondary uppercase tracking-wider font-semibold">Study streak</span>
+              <span class="w-2 h-2 rounded-sw-full bg-sw-violet" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sw-4">
+              <span class="text-sw-3xl text-sw-ink font-mono tabular-nums">12d</span>
+              <span class="text-sw-xs text-sw-violet-ink bg-sw-violet-soft px-sw-3 py-sw-1 rounded-sw-sm font-semibold">1,420 XP</span>
+            </div>
+          </div>
+
+          <div class="bg-sw-surface border border-sw-border rounded-sw-lg p-sw-8 shadow-sw-sm flex flex-col gap-sw-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sw-xs text-sw-ink-secondary uppercase tracking-wider font-semibold">Free-tier quota</span>
+              <span class="w-2 h-2 rounded-sw-full bg-sw-brand" aria-hidden="true"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sw-4">
+              <span class="text-sw-3xl text-sw-ink font-mono tabular-nums">18/30</span>
+              <span class="text-sw-xs text-sw-brand bg-sw-brand-soft px-sw-3 py-sw-1 rounded-sw-sm font-semibold">Groq RPM</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12-Column Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-sw-10 items-start">
+          <!-- Primary 8-Column Action Stream -->
+          <div class="lg:col-span-8 flex flex-col gap-sw-10">
+            <!-- Hero Spaced Repetition Queue -->
+            <section aria-labelledby="srs-heading" class="bg-sw-surface border border-sw-border rounded-sw-xl p-sw-10 shadow-sw-sm flex flex-col gap-sw-8">
+              <div class="flex flex-wrap items-start justify-between gap-sw-6">
+                <div class="flex flex-col gap-sw-2">
+                  <div class="flex items-center gap-sw-4">
+                    <h2 id="srs-heading" class="text-sw-xl text-sw-ink font-semibold">Spaced repetition queue</h2>
+                    <span class="inline-flex items-center px-sw-4 py-sw-1 rounded-sw-full bg-sw-amber-soft text-sw-amber-ink font-semibold text-sw-xs tabular-nums">
+                      14 due today
+                    </span>
+                  </div>
+                  <p class="text-sw-base text-sw-ink-secondary max-w-prose">
+                    9 cards in BIOL 204 (Cell Signaling) and 5 cards in CHEM 312 (Organic Mechanisms) are scheduled for recall.
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-sw-4">
+                  <button
+                    type="button"
+                    aria-label="Read today's summary aloud using browser SpeechSynthesis"
+                    class="inline-flex items-center justify-center w-9 h-9 rounded-sw-md bg-sw-surface-subtle text-sw-ink-secondary border border-sw-border transition-colors duration-150 hover:bg-sw-bg hover:text-sw-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-sw-brand"
+                  >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="inline-flex items-center justify-center gap-sw-4 px-sw-8 py-sw-4 bg-sw-brand text-sw-brand-fg rounded-sw-md font-semibold text-sw-base transition-colors duration-150 hover:bg-sw-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sw-brand"
+                  >
+                    <span>Review 14 due cards</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Topic Breakdown -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sw-6 pt-sw-6 border-t border-sw-border">
+                <div class="bg-sw-surface-subtle border border-sw-border rounded-sw-lg p-sw-6 flex items-center justify-between gap-sw-4">
+                  <div class="flex flex-col gap-sw-1">
+                    <span class="font-mono text-sw-xs text-sw-brand font-semibold">BIOL 204</span>
+                    <span class="text-sw-sm text-sw-ink-secondary">GPCR &amp; Kinase Pathways</span>
+                  </div>
+                  <span class="font-mono text-sw-sm font-semibold text-sw-ink tabular-nums">9 cards</span>
+                </div>
+                <div class="bg-sw-surface-subtle border border-sw-border rounded-sw-lg p-sw-6 flex items-center justify-between gap-sw-4">
+                  <div class="flex flex-col gap-sw-1">
+                    <span class="font-mono text-sw-xs text-sw-violet-ink font-semibold">CHEM 312</span>
+                    <span class="text-sw-sm text-sw-ink-secondary">SN1 / SN2 Stereochemistry</span>
+                  </div>
+                  <span class="font-mono text-sw-sm font-semibold text-sw-ink tabular-nums">5 cards</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Active Subjects -->
+            <section aria-labelledby="subjects-heading" class="flex flex-col gap-sw-6">
+              <div class="flex items-center justify-between">
+                <h2 id="subjects-heading" class="text-sw-xl text-sw-ink font-semibold">Active subjects</h2>
+                <a href="#subjects" class="text-sw-sm font-semibold text-sw-brand hover:text-sw-brand-dark hover:underline">
+                  Manage courses
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sw-8 items-stretch">
+                <a
+                  href="#subject-biol204"
+                  class="h-full bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col justify-between gap-sw-6 transition-colors duration-150 hover:border-sw-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-sw-brand"
+                >
+                  <header class="flex items-start justify-between gap-sw-4">
+                    <div class="flex flex-col gap-sw-1">
+                      <span class="font-mono text-sw-xs text-sw-brand font-semibold">BIOL 204</span>
+                      <h3 class="text-sw-lg text-sw-ink font-semibold">Cell Signaling</h3>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-sw-brand shrink-0" aria-hidden="true">arrow_forward</span>
+                  </header>
+                  <div class="flex flex-col gap-sw-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sw-xs text-sw-ink-secondary">Course mastery</span>
+                      <span class="font-mono text-sw-xs text-sw-ink font-semibold tabular-nums">84%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-sw-full bg-sw-bg overflow-hidden">
+                      <div class="h-full w-5/6 bg-sw-brand rounded-sw-full"></div>
+                    </div>
+                    <p class="text-sw-xs text-sw-ink-muted pt-sw-2">4 PDFs indexed · 9 cards due</p>
+                  </div>
+                </a>
+
+                <a
+                  href="#subject-chem312"
+                  class="h-full bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col justify-between gap-sw-6 transition-colors duration-150 hover:border-sw-violet focus-visible:outline focus-visible:outline-2 focus-visible:outline-sw-brand"
+                >
+                  <header class="flex items-start justify-between gap-sw-4">
+                    <div class="flex flex-col gap-sw-1">
+                      <span class="font-mono text-sw-xs text-sw-violet-ink font-semibold">CHEM 312</span>
+                      <h3 class="text-sw-lg text-sw-ink font-semibold">Organic Mechanisms</h3>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-sw-violet shrink-0" aria-hidden="true">arrow_forward</span>
+                  </header>
+                  <div class="flex flex-col gap-sw-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sw-xs text-sw-ink-secondary">Course mastery</span>
+                      <span class="font-mono text-sw-xs text-sw-ink font-semibold tabular-nums">79%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-sw-full bg-sw-bg overflow-hidden">
+                      <div class="h-full w-4/5 bg-sw-violet rounded-sw-full"></div>
+                    </div>
+                    <p class="text-sw-xs text-sw-ink-muted pt-sw-2">2 DOCX notes indexed · 5 cards due</p>
+                  </div>
+                </a>
+              </div>
+            </section>
+
+            <!-- Recent Extracted Documents -->
+            <section aria-labelledby="docs-heading" class="flex flex-col gap-sw-6">
+              <div class="flex items-center justify-between">
+                <h2 id="docs-heading" class="text-sw-xl text-sw-ink font-semibold">Recent extracted documents</h2>
+                <a href="#documents" class="text-sw-sm font-semibold text-sw-brand hover:text-sw-brand-dark hover:underline">
+                  View all 6 files
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-sw-8 items-stretch">
+                <article class="h-full bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col justify-between gap-sw-6">
+                  <header class="flex flex-col gap-sw-2">
+                    <div class="flex items-center justify-between gap-sw-4">
+                      <span class="font-mono text-sw-xs text-sw-brand bg-sw-brand-soft px-sw-3 py-sw-1 rounded-sw-sm font-semibold">BIOL 204 · PDF</span>
+                      <span class="font-mono text-sw-xs text-sw-ink-muted tabular-nums">24 pages</span>
+                    </div>
+                    <h3 class="text-sw-lg text-sw-ink font-semibold">Lecture 07: GPCR Signaling</h3>
+                  </header>
+                  <p class="text-sw-base text-sw-ink-secondary">
+                    Extracted via PyMuPDF. Ready for RAG citation chat, quiz generation, and TTS playback.
+                  </p>
+                  <footer class="flex flex-wrap items-center gap-sw-4 pt-sw-4 border-t border-sw-border">
+                    <button type="button" class="inline-flex items-center px-sw-6 py-sw-3 bg-sw-brand text-sw-brand-fg rounded-sw-md font-semibold text-sw-xs hover:bg-sw-brand-dark transition-colors duration-150">
+                      Ask RAG chat
+                    </button>
+                    <button type="button" class="inline-flex items-center px-sw-6 py-sw-3 bg-sw-surface-subtle text-sw-ink-strong border border-sw-border rounded-sw-md font-semibold text-sw-xs hover:bg-sw-bg transition-colors duration-150">
+                      Generate quiz
+                    </button>
+                  </footer>
+                </article>
+
+                <article class="h-full bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col justify-between gap-sw-6">
+                  <header class="flex flex-col gap-sw-2">
+                    <div class="flex items-center justify-between gap-sw-4">
+                      <span class="font-mono text-sw-xs text-sw-violet-ink bg-sw-violet-soft px-sw-3 py-sw-1 rounded-sw-sm font-semibold">CHEM 312 · DOCX</span>
+                      <span class="font-mono text-sw-xs text-sw-ink-muted tabular-nums">11 pages</span>
+                    </div>
+                    <h3 class="text-sw-lg text-sw-ink font-semibold">SN1 vs SN2 Reaction Pathways</h3>
+                  </header>
+                  <p class="text-sw-base text-sw-ink-secondary">
+                    Extracted via python-docx. Includes nucleophile strength tables and stereochemical inversion notes.
+                  </p>
+                  <footer class="flex flex-wrap items-center gap-sw-4 pt-sw-4 border-t border-sw-border">
+                    <button type="button" class="inline-flex items-center px-sw-6 py-sw-3 bg-sw-brand text-sw-brand-fg rounded-sw-md font-semibold text-sw-xs hover:bg-sw-brand-dark transition-colors duration-150">
+                      Ask RAG chat
+                    </button>
+                    <button type="button" class="inline-flex items-center px-sw-6 py-sw-3 bg-sw-surface-subtle text-sw-ink-strong border border-sw-border rounded-sw-md font-semibold text-sw-xs hover:bg-sw-bg transition-colors duration-150">
+                      Generate quiz
+                    </button>
+                  </footer>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4-Column Adaptive Schedule & Analytics Rail -->
+          <div class="lg:col-span-4 flex flex-col gap-sw-10">
+            <!-- Adaptive Study Schedule -->
+            <section aria-labelledby="schedule-heading" class="bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col gap-sw-6">
+              <header class="flex items-center justify-between gap-sw-4">
+                <h2 id="schedule-heading" class="text-sw-lg text-sw-ink font-semibold">Adaptive schedule</h2>
+                <span class="text-sw-xs text-sw-ink-muted font-mono">3 blocks</span>
+              </header>
+
+              <ul class="flex flex-col gap-sw-4">
+                <li class="bg-sw-surface-subtle border border-sw-border rounded-sw-lg p-sw-6 flex items-start justify-between gap-sw-4">
+                  <div class="flex flex-col gap-sw-1">
+                    <span class="font-mono text-sw-xs text-sw-teal-ink font-semibold tabular-nums">09:00 AM · 20m</span>
+                    <span class="text-sw-base font-semibold text-sw-ink">BIOL 204 Flashcards</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-sw-teal shrink-0" aria-hidden="true">check_circle</span>
+                </li>
+                <li class="bg-sw-brand-soft border border-sw-brand rounded-sw-lg p-sw-6 flex items-start justify-between gap-sw-4">
+                  <div class="flex flex-col gap-sw-1">
+                    <span class="font-mono text-sw-xs text-sw-brand font-semibold tabular-nums">02:30 PM · 25m</span>
+                    <span class="text-sw-base font-semibold text-sw-ink">CHEM 312 Practice Quiz</span>
+                  </div>
+                  <span class="text-sw-xs font-semibold text-sw-brand">Next</span>
+                </li>
+                <li class="bg-sw-surface-subtle border border-sw-border rounded-sw-lg p-sw-6 flex items-start justify-between gap-sw-4">
+                  <div class="flex flex-col gap-sw-1">
+                    <span class="font-mono text-sw-xs text-sw-ink-muted tabular-nums">07:00 PM · 15m</span>
+                    <span class="text-sw-base font-semibold text-sw-ink">GPCR Summary Review</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[18px] text-sw-ink-muted shrink-0" aria-hidden="true">alarm</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Weekly Retention Chart -->
+            <article class="bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col gap-sw-6">
+              <header class="flex items-start justify-between gap-sw-4">
+                <div class="flex flex-col gap-sw-1">
+                  <h2 class="text-sw-lg text-sw-ink font-semibold">Weekly retention</h2>
+                  <p class="text-sw-xs text-sw-ink-secondary">7-day recall accuracy</p>
+                </div>
+                <span class="font-mono text-sw-base font-semibold text-sw-teal-ink tabular-nums">88.4%</span>
+              </header>
+
+              <div class="grid grid-cols-7 gap-sw-2 items-end h-24 pt-sw-4" role="img" aria-label="Weekly retention chart averaging 88.4 percent">
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-brand-soft rounded-sw-sm h-12"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">M</span>
+                </div>
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-brand-soft rounded-sw-sm h-14"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">T</span>
+                </div>
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-brand-soft rounded-sw-sm h-16"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">W</span>
+                </div>
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-brand-soft rounded-sw-sm h-14"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">T</span>
+                </div>
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-brand rounded-sw-sm h-20"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">F</span>
+                </div>
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-teal-soft rounded-sw-sm h-16"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">S</span>
+                </div>
+                <div class="flex flex-col items-center gap-sw-2 h-full justify-end">
+                  <div class="w-full bg-sw-teal rounded-sw-sm h-20"></div>
+                  <span class="text-sw-xs text-sw-ink-muted">S</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Free-Only Transparency Summary -->
+            <section aria-labelledby="transparency-heading" class="bg-sw-surface border border-sw-border rounded-sw-xl p-sw-8 shadow-sw-sm flex flex-col gap-sw-4">
+              <h2 id="transparency-heading" class="text-sw-base font-semibold text-sw-ink">Service &amp; free-tier status</h2>
+              <ul class="flex flex-col gap-sw-3">
+                <li class="flex items-center justify-between gap-sw-4">
+                  <span class="text-sw-xs text-sw-ink-secondary">PDF/DOCX, TTS &amp; Export</span>
+                  <span class="text-sw-xs font-semibold text-sw-teal-ink">Local · Ready</span>
+                </li>
+                <li class="flex items-center justify-between gap-sw-4">
+                  <span class="text-sw-xs text-sw-ink-secondary">AI Summaries &amp; RAG</span>
+                  <span class="text-sw-xs font-semibold text-sw-brand">Groq Free Key</span>
+                </li>
+                <li class="flex items-center justify-between gap-sw-4">
+                  <span class="text-sw-xs text-sw-ink-secondary">Storage &amp; Auth</span>
+                  <span class="text-sw-xs font-semibold text-sw-ink-strong">Firestore / JSON</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const providers = [
+        { name: 'Groq Free Tier', rpm: '18/30 RPM', width: 'w-3/5' },
+        { name: 'Gemini Free Tier', rpm: '4/15 RPM', width: 'w-1/4' },
+        { name: 'Local Ollama', rpm: 'Offline · 0 RPM', width: 'w-full' }
+      ];
+      let idx = 0;
+      const btn = document.getElementById('switch-provider-btn');
+      const badge = document.getElementById('provider-status-badge');
+      const rpmText = document.getElementById('provider-rpm-text');
+      const rpmBar = document.getElementById('provider-rpm-bar');
+
+      if (btn && badge && rpmText && rpmBar) {
+        btn.addEventListener('click', function () {
+          idx = (idx + 1) % providers.length;
+          const p = providers[idx];
+          const spans = badge.querySelectorAll('span');
+          if (spans.length > 1) spans[1].textContent = p.name;
+          rpmText.textContent = p.rpm;
+          rpmBar.className = 'h-full bg-sw-brand rounded-sw-full ' + p.width;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

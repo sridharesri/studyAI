@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyAI — Flashcards &amp; Quiz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5f2d42184412500===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A085',
+        'on-success': '#272727',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#0F766E',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#B45309',
+        'light-primary': '#0560FD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0551E0',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#16A085',
+        'light-on-secondary': '#272727',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#0F766E',
+        'light-tertiary': '#8B5CF6',
+        'light-on-tertiary': '#0F0F0F',
+        'light-tertiary-container': '#F3E8FF',
+        'light-on-tertiary-container': '#6D28D9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F1F5F9',
+        'light-on-background': '#0A0A0A',
+        'light-surface': '#F1F5F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-variant': '#EFF6FF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#334155',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#3B82F6',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#0551E0',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#16A085',
+        'dark-on-secondary': '#272727',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#A855F7',
+        'dark-on-tertiary': '#171717',
+        'dark-tertiary-container': '#6D28D9',
+        'dark-on-tertiary-container': '#F3E8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#334155',
+        'dark-surface-container-lowest': '#0A0A0A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#0560FD',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.4, 0, 0.2, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Navigation Rail (Shared Shell) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">StudyAI</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Free-Only Edition</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </span>
+          </a>
+          <a href="#subjects" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+              <span data-design-text-token="label-lg">Subjects</span>
+            </span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">2</span>
+          </a>
+          <a href="#documents" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Documents &amp; RAG</span>
+            </span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">6</span>
+          </a>
+          <a href="#flashcards" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-variant text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">style</span>
+              <span data-design-text-token="label-lg">Flashcards &amp; Quiz</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md tabular-nums">
+              <span data-design-text-token="label-md">14</span>
+            </span>
+          </a>
+          <a href="#schedule" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-lg">Study schedule</span>
+            </span>
+          </a>
+          <a href="#analytics" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-lg">Analytics</span>
+            </span>
+          </a>
+          <a href="#admin" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Provider &amp; Admin</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Zero-Billing & Provider Safeguard Panel -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md">Groq Free Tier</span>
+          </span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Free tier provider online" class="inline-block w-2.5 h-2.5 rounded-full bg-success"></span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rate limit</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">18/30 RPM</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full w-3/5 bg-light-primary rounded-full"></div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            No billing attached. Never auto-switches to paid models.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header (Shell Parity) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Flashcards &amp; practice quiz</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            BIOL 204 · Spaced repetition (SM-2) + Browser SpeechSynthesis TTS
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Study reminders (2 upcoming)" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg">Export deck PDF</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Generate new quiz</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1360px] w-full mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 7-Column Active Flashcard Review -->
+          <section aria-labelledby="flashcard-heading" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-[0_1px_3px_rgba(25,28,27,0.05),0_4px_12px_rgba(25,28,27,0.03)] flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">BIOL 204 · Card 3 of 14</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">
+                  <span data-design-text-token="label-md">Due now</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Read flashcard aloud with SpeechSynthesis" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-variant hover:text-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+              </button>
+            </div>
+
+            <!-- Card Prompt & Answer -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Question</span>
+              <h2 id="flashcard-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+                Which enzyme converts ATP into cyclic AMP (cAMP) after G-alpha-s activation?
+              </h2>
+              <div id="flashcard-answer" class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary uppercase tracking-wider">Answer</span>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">
+                  Adenylyl cyclase (membrane-bound effector enzyme that amplifies the extracellular signal into intracellular cAMP).
+                </p>
+              </div>
+            </div>
+
+            <!-- Spaced Repetition Grading -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Rate recall to schedule next interval:</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <button type="button" class="px-gutter-md py-gutter-sm bg-light-error-container text-light-on-error-container rounded font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Again · 1m</span>
+                </button>
+                <button type="button" class="px-gutter-md py-gutter-sm bg-warning-container text-on-warning-container rounded font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Hard · 12h</span>
+                </button>
+                <button type="button" class="px-gutter-md py-gutter-sm bg-light-surface-variant text-light-primary rounded font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Good · 3d</span>
+                </button>
+                <button type="button" class="px-gutter-md py-gutter-sm bg-success-container text-on-success-container rounded font-label text-label-md hover:opacity-90">
+                  <span data-design-text-token="label-md">Easy · 7d</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right 5-Column Quick Quiz Evaluation -->
+          <section aria-labelledby="quiz-heading" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-[0_1px_3px_rgba(25,28,27,0.05),0_4px_12px_rgba(25,28,27,0.03)] flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="quiz-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Practice quiz · Q2 of 5</h2>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Score: 1/1</span>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+              In an SN2 reaction on a chiral secondary alkyl halide, what is the stereochemical outcome?
+            </p>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button type="button" class="text-left px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-md text-light-on-surface hover:border-light-primary">
+                A. Complete retention of configuration
+              </button>
+              <button type="button" class="text-left px-gutter-md py-gutter-sm bg-success-container border border-success rounded font-label text-label-lg text-on-success-container">
+                B. Complete inversion of configuration (Walden inversion)
+              </button>
+              <button type="button" class="text-left px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-md text-light-on-surface hover:border-light-primary">
+                C. 50:50 racemic mixture
+              </button>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Correct · Backside attack</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Nucleophile attacks 180 degrees opposite the leaving group in a single concerted step.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

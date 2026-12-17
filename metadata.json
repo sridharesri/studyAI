@@ -1,0 +1,6 @@
+{
+  "name": "StudyAI — Free-Only Study Workspace",
+  "description": "Free-only AI study platform with local PDF/DOCX extraction, cited RAG chat, SM-2 spaced repetition, adaptive scheduling, Chart.js analytics, SpeechSynthesis TTS, jsPDF export, and zero unexpected billing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
